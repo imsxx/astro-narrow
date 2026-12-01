@@ -16,8 +16,7 @@
     "check": "astro check",
     "format": "biome format --write .",
     "format:check": "biome format .",
-    "i18n": "node scripts/build-i18n.mjs && biome format --write src/i18n",
-    "upstream:pull": "bash scripts/upstream-pull.sh"
+    "i18n": "node scripts/build-i18n.mjs && biome format --write src/i18n"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.4",

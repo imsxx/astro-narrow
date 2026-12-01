@@ -1,13 +1,18 @@
 // Generate typed dictionaries from the upstream i18n TOML files.
-// Run: node scripts/build-i18n.mjs
+// Run: node scripts/build-i18n.mjs <upstream-i18n-dir>
 import { readFileSync, writeFileSync, readdirSync } from "node:fs"
 import { join, dirname } from "node:path"
 import { fileURLToPath } from "node:url"
 import { parse } from "smol-toml"
 
 const here = dirname(fileURLToPath(import.meta.url))
-const source = join(here, "../upstream/hugo-narrow/i18n")
+const source = process.argv[2] || process.env.UPSTREAM_I18N
 const target = join(here, "../src/i18n")
+
+if (!source) {
+  console.error("usage: pnpm i18n <upstream-i18n-dir>")
+  process.exit(1)
+}
 
 const SKIP = new Set(["zh-hans.toml", "en.toml"])
 const ARRAY_KEYS = new Set(["searchHints"])

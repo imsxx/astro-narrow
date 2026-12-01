@@ -107,8 +107,7 @@ pnpm dev
 | `pnpm preview` | serve the build locally |
 | `pnpm check` | type-check `.astro` and `.ts` |
 | `pnpm format` | format with Biome |
-| `pnpm i18n` | regenerate locale dictionaries from the upstream snapshot |
-| `pnpm upstream:pull <tag>` | refresh `upstream/hugo-narrow` to a given tag |
+| `pnpm i18n <dir>` | regenerate locale dictionaries from an upstream i18n directory |
 
 Biome formats scripts, config and data files. `.astro` files are excluded from the formatter: the
 experimental HTML parser cannot read Astro's `define:vars` directive. Type safety for templates comes
@@ -200,14 +199,12 @@ src/
 ├── styles/       # Tailwind entry + upstream stylesheets
 ├── icons/        # upstream SVG icons
 └── scripts/      # upstream interaction scripts
-upstream/         # read-only snapshot of the upstream theme, used for diffing
 ```
 
 ## Porting policy
 
 `src/styles`, `src/icons` and `src/scripts` are copied from upstream. Only `main.css` gained one
-`@import` for the Shiki bridge. Everything else is written as Astro components. See
-[PORTING.md](./PORTING.md) for the file-by-file mapping.
+`@import` for the Shiki bridge. Everything else is written as Astro components.
 
 ## License
 

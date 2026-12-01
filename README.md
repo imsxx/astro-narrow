@@ -95,8 +95,7 @@ pnpm dev
 | `pnpm preview` | 本地预览构建产物 |
 | `pnpm check` | 检查 `.astro` 与 `.ts` 类型 |
 | `pnpm format` | 用 Biome 格式化 |
-| `pnpm i18n` | 从上游快照重新生成语言字典 |
-| `pnpm upstream:pull <tag>` | 把 `upstream/hugo-narrow` 更新到指定标签 |
+| `pnpm i18n <dir>` | 从指定的上游 i18n 目录重新生成语言字典 |
 
 Biome 负责脚本、配置和数据文件。`.astro` 不在格式化范围内——它的实验性 HTML 解析器读不了 Astro 的 `define:vars`。模板的类型安全由 `pnpm check` 保证。
 
@@ -178,12 +177,11 @@ src/
 ├── styles/       # Tailwind 入口 + 上游样式
 ├── icons/        # 上游 SVG 图标
 └── scripts/      # 上游交互脚本
-upstream/         # 上游只读快照，用于 diff
 ```
 
 ## 移植策略
 
-`src/styles`、`src/icons`、`src/scripts` 从上游原样复制——`main.css` 只多了一行 Shiki 的 `@import`。其余部分都是 Astro 组件。逐文件的对应关系见 [PORTING.md](./PORTING.md)。
+`src/styles`、`src/icons`、`src/scripts` 从上游原样复制——`main.css` 只多了一行 Shiki 的 `@import`。其余部分都是 Astro 组件。
 
 ## 许可证
 
